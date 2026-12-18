@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,7 +22,7 @@
       --border2: #333333;
       --btn-bg:  #e5e5e5;
       --btn-fg:  #0a0a0a;
-      --glass:   rgba(17,17,17,0.55);
+      --glass:   rgba(17,17,17,0.82);
       --glow:    rgba(220,38,38,0.35);
       --shine:   rgba(255,255,255,0.07);
     }
@@ -36,7 +36,7 @@
       --border2: #d1d5db;
       --btn-bg:  #0f0f0f;
       --btn-fg:  #ffffff;
-      --glass:   rgba(255,255,255,0.6);
+      --glass:   rgba(255,255,255,0.85);
       --glow:    rgba(220,38,38,0.16);
       --shine:   rgba(0,0,0,0.05);
     }
@@ -93,24 +93,26 @@
     /* ── CUSTOM CURSOR ── */
     .cursor-dot, .cursor-ring {
       position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
-      border-radius: 50%; transform: translate(-50%, -50%); display: none;
+      border-radius: 50%; display: none; will-change: transform;
+      margin: var(--cm, 0) 0 0 var(--cm, 0);
     }
     @media (pointer: fine) { .cursor-dot, .cursor-ring { display: block; } }
-    .cursor-dot { width: 6px; height: 6px; background: var(--red); box-shadow: 0 0 10px var(--red); }
+    .cursor-dot { --cm: -3px; width: 6px; height: 6px; background: var(--red); box-shadow: 0 0 10px var(--red); }
     .cursor-ring {
-      width: 34px; height: 34px;
+      --cm: -17px; width: 34px; height: 34px;
       border: 1.5px solid color-mix(in srgb, var(--red) 60%, transparent);
-      transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, border-color 0.25s ease, background 0.25s ease;
     }
     .cursor-ring.hovering {
-      width: 56px; height: 56px; border-color: var(--red);
+      --cm: -28px; width: 56px; height: 56px; border-color: var(--red);
       background: color-mix(in srgb, var(--red) 10%, transparent);
     }
 
     /* ── SCROLL PROGRESS ── */
     #scroll-bar {
       position: fixed; top: 0; left: 0; z-index: 201;
-      height: 3px; width: 0%;
+      height: 3px; width: 100%;
+      transform: scaleX(0); transform-origin: 0 50%;
       background: linear-gradient(90deg, #7f1d1d, var(--red), #f87171);
       box-shadow: 0 0 12px var(--glow);
     }
@@ -123,10 +125,9 @@
 
     /* ── NOISE OVERLAY ── */
     .noise {
-      position: fixed; inset: -50%; width: 200%; height: 200%;
+      position: fixed; inset: 0;
       z-index: 2; pointer-events: none; opacity: 0.035;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      animation: grain 8s steps(10) infinite;
     }
     [data-theme="light"] .noise { opacity: 0.025; }
     @keyframes grain {
@@ -144,75 +145,73 @@
 
     /* ── LAVA ORBS ── */
     .orb-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; will-change: transform; }
-    .orb { position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; }
-    [data-theme="dark"] .orb { opacity: 0.22; }
+    .orb { position: absolute; border-radius: 50%; pointer-events: none; will-change: transform; }
+    [data-theme="dark"] .orb { opacity: 0.3; }
     [data-theme="light"] .orb { opacity: 0.18; }
-    [data-theme="light"] .orb-1 { background: radial-gradient(circle, rgba(220,38,38,0.5) 0%, rgba(220,38,38,0.08) 55%, transparent 75%); }
-    [data-theme="light"] .orb-2 { background: radial-gradient(circle, rgba(185,28,28,0.45) 0%, rgba(185,28,28,0.06) 60%, transparent 80%); }
-    [data-theme="light"] .orb-3 { background: radial-gradient(circle, rgba(220,38,38,0.4) 0%, rgba(220,38,38,0.06) 60%, transparent 80%); }
-    [data-theme="light"] .orb-4 { background: radial-gradient(circle, rgba(225,29,72,0.45) 0%, rgba(225,29,72,0.07) 60%, transparent 80%); }
+    [data-theme="light"] .orb-1 { background: radial-gradient(circle, rgba(220,38,38,0.5) 0%, rgba(220,38,38,0.30) 25%, rgba(220,38,38,0.12) 45%, rgba(220,38,38,0.04) 60%, transparent 71%); }
+    [data-theme="light"] .orb-2 { background: radial-gradient(circle, rgba(185,28,28,0.45) 0%, rgba(185,28,28,0.27) 25%, rgba(185,28,28,0.11) 45%, rgba(185,28,28,0.04) 60%, transparent 71%); }
+    [data-theme="light"] .orb-3 { background: radial-gradient(circle, rgba(220,38,38,0.4) 0%, rgba(220,38,38,0.24) 25%, rgba(220,38,38,0.10) 45%, rgba(220,38,38,0.04) 60%, transparent 71%); }
+    [data-theme="light"] .orb-4 { background: radial-gradient(circle, rgba(225,29,72,0.45) 0%, rgba(225,29,72,0.27) 25%, rgba(225,29,72,0.11) 45%, rgba(225,29,72,0.04) 60%, transparent 71%); }
 
     .orb-1 {
       width: 780px; height: 780px;
-      background: radial-gradient(circle, #dc2626 0%, #7f1d1d 55%, transparent 80%);
+      background: radial-gradient(circle, rgba(220,38,38,1) 0%, rgba(220,38,38,0.8) 18%, rgba(127,29,29,0.6) 35%, rgba(127,29,29,0.3) 52%, rgba(127,29,29,0.1) 63%, transparent 71%);
       top: -200px; left: -160px;
       animation: drift-1 16s ease-in-out infinite alternate;
     }
     .orb-2 {
       width: 640px; height: 640px;
-      background: radial-gradient(circle, #991b1b 0%, #450a0a 60%, transparent 80%);
+      background: radial-gradient(circle, rgba(153,27,27,1) 0%, rgba(153,27,27,0.8) 18%, rgba(69,10,10,0.6) 35%, rgba(69,10,10,0.3) 52%, rgba(69,10,10,0.1) 63%, transparent 71%);
       bottom: 5%; right: -140px;
       animation: drift-2 20s ease-in-out infinite alternate;
     }
     .orb-3 {
       width: 520px; height: 520px;
-      background: radial-gradient(circle, #b91c1c 0%, #3b0a0a 65%, transparent 80%);
+      background: radial-gradient(circle, rgba(185,28,28,1) 0%, rgba(185,28,28,0.8) 18%, rgba(59,10,10,0.6) 35%, rgba(59,10,10,0.3) 52%, rgba(59,10,10,0.1) 63%, transparent 71%);
       top: 40%; left: 25%;
       animation: drift-3 24s ease-in-out infinite alternate;
     }
     .orb-4 {
       width: 420px; height: 420px;
-      background: radial-gradient(circle, #e11d48 0%, #881337 60%, transparent 80%);
+      background: radial-gradient(circle, rgba(225,29,72,1) 0%, rgba(225,29,72,0.8) 18%, rgba(136,19,55,0.6) 35%, rgba(136,19,55,0.3) 52%, rgba(136,19,55,0.1) 63%, transparent 71%);
       top: 15%; right: 10%;
       animation: drift-4 14s ease-in-out infinite alternate;
     }
     @keyframes drift-1 {
-      0%   { transform: translate(0, 0)           scale(1)    rotate(0deg); }
-      20%  { transform: translate(160px, 120px)   scale(1.18) rotate(15deg); }
-      40%  { transform: translate(80px, 340px)    scale(0.88) rotate(-8deg); }
-      60%  { transform: translate(260px, 200px)   scale(1.25) rotate(20deg); }
-      80%  { transform: translate(100px, 420px)   scale(0.92) rotate(-12deg); }
-      100% { transform: translate(240px, 160px)   scale(1.12) rotate(10deg); }
+      0%   { transform: translate(0, 0)           scale(1); }
+      20%  { transform: translate(160px, 120px)   scale(1.18); }
+      40%  { transform: translate(80px, 340px)    scale(0.88); }
+      60%  { transform: translate(260px, 200px)   scale(1.25); }
+      80%  { transform: translate(100px, 420px)   scale(0.92); }
+      100% { transform: translate(240px, 160px)   scale(1.12); }
     }
     @keyframes drift-2 {
-      0%   { transform: translate(0, 0)            scale(1)    rotate(0deg); }
-      25%  { transform: translate(-200px, -100px)  scale(1.2)  rotate(-18deg); }
-      50%  { transform: translate(-80px, -320px)   scale(0.85) rotate(10deg); }
-      75%  { transform: translate(-260px, -180px)  scale(1.15) rotate(-22deg); }
-      100% { transform: translate(-140px, -380px)  scale(0.95) rotate(8deg); }
+      0%   { transform: translate(0, 0)            scale(1); }
+      25%  { transform: translate(-200px, -100px)  scale(1.2); }
+      50%  { transform: translate(-80px, -320px)   scale(0.85); }
+      75%  { transform: translate(-260px, -180px)  scale(1.15); }
+      100% { transform: translate(-140px, -380px)  scale(0.95); }
     }
     @keyframes drift-3 {
-      0%   { transform: translate(0, 0)           scale(1)    rotate(0deg); }
-      20%  { transform: translate(180px, -140px)  scale(1.28) rotate(12deg); }
-      45%  { transform: translate(-120px, 100px)  scale(0.8)  rotate(-20deg); }
-      65%  { transform: translate(220px, -60px)   scale(1.2)  rotate(18deg); }
-      85%  { transform: translate(-60px, 160px)   scale(0.88) rotate(-10deg); }
-      100% { transform: translate(140px, -200px)  scale(1.15) rotate(15deg); }
+      0%   { transform: translate(0, 0)           scale(1); }
+      20%  { transform: translate(180px, -140px)  scale(1.28); }
+      45%  { transform: translate(-120px, 100px)  scale(0.8); }
+      65%  { transform: translate(220px, -60px)   scale(1.2); }
+      85%  { transform: translate(-60px, 160px)   scale(0.88); }
+      100% { transform: translate(140px, -200px)  scale(1.15); }
     }
     @keyframes drift-4 {
-      0%   { transform: translate(0, 0)           scale(1)    rotate(0deg); }
-      30%  { transform: translate(-140px, 180px)  scale(1.35) rotate(-25deg); }
-      60%  { transform: translate(100px, 80px)    scale(0.75) rotate(20deg); }
-      80%  { transform: translate(-80px, 240px)   scale(1.2)  rotate(-15deg); }
-      100% { transform: translate(120px, 100px)   scale(0.85) rotate(10deg); }
+      0%   { transform: translate(0, 0)           scale(1); }
+      30%  { transform: translate(-140px, 180px)  scale(1.35); }
+      60%  { transform: translate(100px, 80px)    scale(0.75); }
+      80%  { transform: translate(-80px, 240px)   scale(1.2); }
+      100% { transform: translate(120px, 100px)   scale(0.85); }
     }
 
     /* ── NAV ── */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: color-mix(in srgb, var(--bg) 80%, transparent);
-      backdrop-filter: blur(14px) saturate(1.4);
-      -webkit-backdrop-filter: blur(14px) saturate(1.4);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
       border-bottom: 1px solid var(--border);
       padding: 0 24px; height: 56px;
       display: flex; align-items: center; justify-content: space-between;
@@ -293,7 +292,6 @@
       background-size: 56px 56px;
       mask-image: radial-gradient(ellipse 80% 90% at 50% 0%, black 0%, transparent 75%);
       -webkit-mask-image: radial-gradient(ellipse 80% 90% at 50% 0%, black 0%, transparent 75%);
-      animation: grid-pan 30s linear infinite;
     }
     @keyframes grid-pan {
       from { background-position: 0 0, 0 0; }
@@ -406,8 +404,6 @@
     .service-card, .project-card, .skill-group, #more .card, .contact-box,
     .achievement-card, .win-card, .exp-card {
       background: var(--glass);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       position: relative;
       transition: border-color 0.25s, transform 0.25s ease, box-shadow 0.25s ease;
@@ -1066,7 +1062,7 @@
     // theme toggle — persists across visits; circular wipe via View Transitions where supported
     const html    = document.documentElement;
     const themBtn = document.getElementById('theme-btn');
-    const saved   = localStorage.getItem('theme') || 'dark';
+    const saved   = localStorage.getItem('theme') || 'light';
     html.setAttribute('data-theme', saved);
     themBtn.textContent = saved === 'dark' ? '☀' : '☾';
 
@@ -1147,7 +1143,7 @@
       const doc = document.documentElement;
       const y = doc.scrollTop;
       const pct = y / (doc.scrollHeight - doc.clientHeight) * 100;
-      scrollBar.style.width = pct + '%';
+      scrollBar.style.transform = 'scaleX(' + (pct / 100) + ')';
       if (!hintHidden && y > 40) {
         scrollHint.style.transition = 'opacity 0.4s';
         scrollHint.style.opacity = '0';
@@ -1227,11 +1223,22 @@
     window.addEventListener('resize', layoutDeck);
     window.addEventListener('load', layoutDeck);
 
-    (function deckLoop() {
+    let deckVisible = false, deckRunning = false;
+    function kickDeck() {
+      if (deckOn && deckVisible && !deckRunning) { deckRunning = true; requestAnimationFrame(deckLoop); }
+    }
+    new IntersectionObserver(([e]) => { deckVisible = e.isIntersecting; kickDeck(); }).observe(winsSection);
+    window.addEventListener('scroll', kickDeck, { passive: true });
+    window.addEventListener('resize', kickDeck);
+
+    function deckLoop() {
+      let settling = false;
       if (deckOn) {
         deckTop = winsSection.offsetTop;
         const target = Math.min(Math.max(scrollY - deckTop, 0), deckRange);
         deckX += (target - deckX) * 0.1;
+        settling = Math.abs(target - deckX) > 0.3;
+        if (!settling) deckX = target;
         winTrack.style.transform = `translate3d(${-deckX}px, 0, 0)`;
         if (winsFill) winsFill.style.width = (deckRange ? target / deckRange * 100 : 0) + '%';
         const vc = innerWidth / 2;
@@ -1243,26 +1250,28 @@
           card.style.transform = `scale(${(0.92 + 0.08 * t).toFixed(4)})`;
         }
       }
-      requestAnimationFrame(deckLoop);
-    })();
+      if (settling && deckVisible) requestAnimationFrame(deckLoop);
+      else deckRunning = false;
+    }
 
     // custom cursor — dot snaps, ring trails
     if (finePointer && !reducedMotion) {
       const dot  = document.querySelector('.cursor-dot');
       const ring = document.querySelector('.cursor-ring');
       let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
-      window.addEventListener('mousemove', e => {
-        mx = e.clientX; my = e.clientY;
-        dot.style.left = mx + 'px';
-        dot.style.top  = my + 'px';
-      });
-      (function trail() {
+      let trailing = false;
+      function trail() {
         rx += (mx - rx) * 0.16;
         ry += (my - ry) * 0.16;
-        ring.style.left = rx + 'px';
-        ring.style.top  = ry + 'px';
-        requestAnimationFrame(trail);
-      })();
+        ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+        if (Math.abs(mx - rx) + Math.abs(my - ry) > 0.3) requestAnimationFrame(trail);
+        else trailing = false;
+      }
+      window.addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+        if (!trailing) { trailing = true; requestAnimationFrame(trail); }
+      });
       document.querySelectorAll('a, button, .skill-tag').forEach(el => {
         el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
         el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
@@ -1307,17 +1316,21 @@
     // parallax orbs — drift opposite the mouse, sink with scroll
     if (finePointer && !reducedMotion) {
       const orbLayer = document.getElementById('orb-layer');
-      let tx = 0, ty = 0, cx = 0, cy = 0;
+      let tx = 0, ty = 0, cx = 0, cy = 0, orbRunning = false;
+      function orbLoop() {
+        cx += (tx - cx) * 0.04;
+        cy += (ty - cy) * 0.04;
+        orbLayer.style.transform = `translate3d(${cx}px, ${cy + window.scrollY * -0.04}px, 0)`;
+        if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.1) requestAnimationFrame(orbLoop);
+        else orbRunning = false;
+      }
+      function kickOrbs() { if (!orbRunning) { orbRunning = true; requestAnimationFrame(orbLoop); } }
       window.addEventListener('mousemove', e => {
         tx = (e.clientX / innerWidth  - 0.5) * -36;
         ty = (e.clientY / innerHeight - 0.5) * -36;
+        kickOrbs();
       });
-      (function orbLoop() {
-        cx += (tx - cx) * 0.04;
-        cy += (ty - cy) * 0.04;
-        orbLayer.style.transform = `translate(${cx}px, ${cy + window.scrollY * -0.04}px)`;
-        requestAnimationFrame(orbLoop);
-      })();
+      window.addEventListener('scroll', kickOrbs, { passive: true });
     }
 
     // canvas background network — nodes link to the cursor; clicks burst sparks
@@ -1387,10 +1400,20 @@
         }
       }
 
+      let colors = getColors();
+      canvas.style.opacity = colors.canvasOp;
+      const FRAME_MS = 1000 / 30;  // slow-drifting dots don't need 60fps
+      let last = 0;
+      function loop(t) {
+        requestAnimationFrame(loop);
+        if (t - last < FRAME_MS) return;
+        last = t;
+        draw();
+      }
+
       function draw() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        const c = getColors();
-        canvas.style.opacity = c.canvasOp;
+        const c = colors;
 
         // update positions; nodes near the cursor get a gentle pull
         for (const n of nodes) {
@@ -1462,14 +1485,20 @@
           ctx.arc(s.x, s.y, 1.6 * s.life + 0.4, 0, Math.PI * 2);
           ctx.fill();
         }
-
-        requestAnimationFrame(draw);
       }
-      draw();
+      if (reducedMotion) {
+        draw();
+        window.addEventListener('resize', draw);
+      } else {
+        requestAnimationFrame(loop);
+      }
 
       // update on theme change
       new MutationObserver(() => {
         isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+        colors = getColors();
+        canvas.style.opacity = colors.canvasOp;
+        if (reducedMotion) draw();
       }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     })();
   </script>
